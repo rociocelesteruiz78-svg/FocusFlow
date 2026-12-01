@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6c63ff">
+  <title>FocusFlow | Organiza tu día</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">F</span>
+      <span>FocusFlow</span>
+    </div>
+
+    <div>
+      <p class="nav-title">MENÚ PRINCIPAL</p>
+      <nav class="nav">
+        <button class="active" data-view="all">⌂ Inicio</button>
+        <button data-view="tasks">☑ Mis tareas</button>
+        <button data-view="habits">↻ Mis hábitos</button>
+        <button data-view="favorites">★ Favoritos</button>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <strong>¡Seguí avanzando!</strong>
+      <p>Los pequeños pasos de cada día construyen grandes resultados.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h1>Mi espacio de organización</h1>
+        <p>Organizá tus actividades y alcanzá tus objetivos.</p>
+      </div>
+      <button class="primary-btn" id="addBtn">+ Nueva actividad</button>
+    </header>
+
+    <section class="stats">
+
+      <article class="stat-card">
+        <div class="stat-icon purple">☑</div>
+        <p class="stat-label">Tareas pendientes</p>
+        <h2 id="pendingCount">0</h2>
+        <small>Actividades por completar</small>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <p class="stat-label">Tareas completadas</p>
+        <h2 id="completedCount">0</h2>
+        <small>Actividades finalizadas</small>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon yellow">🔥</div>
+        <p class="stat-label">Hábitos de hoy</p>
+        <h2 id="habitsDone">0</h2>
+        <small><span id="habitsTotal">0</span> hábitos registrados</small>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon purple">📈</div>
+        <p class="stat-label">Progreso general</p>
+        <h2 id="progressPercent">0%</h2>
+        <small>Tu avance registrado</small>
+      </article>
+
+    </section>
+
+    <section class="progress-card">
+      <div class="progress-header">
+        <span>Mi progreso</span>
+        <span id="progressLabel">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <section class="content-card">
+
+      <div class="section-heading">
+        <h2>Mis actividades</h2>
+        <span id="resultCount">0 actividades</span>
+      </div>
+
+      <div class="filters">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Buscar actividad..."
+        >
+
+        <select id="statusFilter">
+          <option value="all">Todos los estados</option>
+          <option value="pending">Pendientes</option>
+          <option value="completed">Completadas</option>
+        </select>
+
+        <select id="categoryFilter">
+          <option value="all">Todas las categorías</option>
+          <option value="Trabajo">Trabajo</option>
+          <option value="Estudio">Estudio</option>
+          <option value="Salud">Salud</option>
+          <option value="Personal">Personal</option>
+        </select>
+      </div>
+
+      <div class="tabs">
+        <button class="active" data-kind="all">Todas</button>
+        <button data-kind="task">Tareas</button>
+        <button data-kind="habit">Hábitos</button>
+      </div>
+
+      <div class="item-list" id="itemList">
+        <div class="empty-state">
+          <h3>¡Comenzá a organizarte!</h3>
+          <p>Agregá tu primera tarea o hábito.</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- VENTANA PARA CREAR Y EDITAR ACTIVIDADES -->
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+
+    <div class="modal-header">
+      <h2 id="modalTitle">Nueva actividad</h2>
+      <button class="close-btn" id="closeModal" type="button">×</button>
+    </div>
+
+    <form id="itemForm">
+
+      <input type="hidden" id="itemId">
+
+      <label for="title">
+        Nombre de la actividad
+        <input
+          type="text"
+          id="title"
+          placeholder="Ejemplo: Estudiar matemática"
+          required
+          maxlength="80"
+        >
+      </label>
+
+      <label for="description">
+        Descripción
+        <textarea
+          id="description"
+          placeholder="Agregá algunos detalles..."
+          maxlength="300"
+        ></textarea>
+      </label>
+
+      <label for="kind">
+        Tipo de actividad
+        <select id="kind">
+          <option value="task">Tarea</option>
+          <option value="habit">Hábito diario</option>
+        </select>
+      </label>
+
+      <label for="category">
+        Categoría
+        <select id="category">
+          <option value="Trabajo">Trabajo</option>
+          <option value="Estudio">Estudio</option>
+          <option value="Salud">Salud</option>
+          <option value="Personal">Personal</option>
+        </select>
+      </label>
+
+      <label class="checkbox-label" for="favorite">
+        <input type="checkbox" id="favorite">
+        Agregar a favoritos
+      </label>
+
+      <p class="form-error" id="formError"></p>
+
+      <div class="modal-actions">
+        <button
+          class="secondary-btn"
+          type="button"
+          id="cancelBtn"
+        >Cancelar</button>
+
+        <button class="primary-btn" type="submit">
+          Guardar actividad
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+  </html>
